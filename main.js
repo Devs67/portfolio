@@ -1,4 +1,4 @@
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -79,6 +79,45 @@ const DRAWINGS = {
   }
 };
 $$('[data-drawing]').forEach(svg => { svg.innerHTML = DRAWINGS[svg.dataset.drawing](); });
+
+// Pedagogy: one set of lines and dots reshapes itself from one drawing into the next.
+// Each strand takes the matching shape in the next drawing; spare strands fold onto a shape and fade out.
+const toD = el => {
+  if (el.tagName !== 'circle') return el.getAttribute('d');
+  const [x, y, r] = ['cx', 'cy', 'r'].map(a => +el.getAttribute(a));
+  return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+};
+let morph = null, area = -1;
+if (!reduced) {
+  const art = $('.ped-art'), NS = 'http://www.w3.org/2000/svg';
+  const shapes = $$('svg', art).map(s => {
+    const all = $$('path, circle', s);
+    return { lines: all.filter(e => !e.classList.contains('solid')), dots: all.filter(e => e.classList.contains('solid')) };
+  });
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 700 700'); svg.setAttribute('class', 'draw morph'); svg.setAttribute('aria-hidden', 'true');
+  const strands = (n, cls) => Array.from({ length: n }, () => {
+    const p = document.createElementNS(NS, 'path');
+    if (cls) p.setAttribute('class', cls); else p.setAttribute('pathLength', '1');
+    return svg.appendChild(p);
+  });
+  morph = { shapes, lines: strands(Math.max(...shapes.map(s => s.lines.length))), dots: strands(Math.max(...shapes.map(s => s.dots.length)), 'solid') };
+  art.append(svg); art.classList.add('morphing');
+}
+function morphTo(i, first) {
+  const t = morph.shapes[i];
+  [[morph.lines, t.lines], [morph.dots, t.dots]].forEach(([pool, targets]) => pool.forEach((p, k) => {
+    if (!targets.length) return gsap.to(p, { opacity: 0, duration: .5, overwrite: true });
+    const el = targets[k % targets.length];
+    const look = { strokeWidth: el.classList.contains('bold') ? 9 : 2.5, opacity: k < targets.length ? 1 : 0 };
+    if (first) { p.setAttribute('d', toD(el)); gsap.set(p, look); return; }
+    gsap.to(p, { morphSVG: toD(el), ...look, strokeDashoffset: 0, duration: 1.15, delay: k / pool.length * .22, ease: 'power3.inOut', overwrite: true });
+  }));
+  if (first) {
+    gsap.fromTo(morph.lines.filter((p, k) => k < t.lines.length), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, stagger: { amount: .4 }, ease: 'power2.inOut' });
+    gsap.from(morph.dots.filter((p, k) => k < t.dots.length), { opacity: 0, duration: .6, delay: .35, stagger: { amount: .3 } });
+  }
+}
 
 $$('.words').forEach(p => {
   p.setAttribute('aria-label', p.textContent);
@@ -283,14 +322,14 @@ function setTech(i) {
   pick($$('.tech-list button', root), i); pick($$('.tech-notes p', root), i); pick($$('.tech-media figure', root), i);
 }
 function setArea(i) {
-  const root = $('#pedagogy'), svg = $$('.ped-art svg', root)[i];
-  pick($$('.ped-art svg', root), i); pick($$('.ped-bar button', root), i); pick($$('article', root), i);
-  if (reduced) return;
-  gsap.fromTo($$('[pathLength]', svg), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, stagger: { amount: .4 }, ease: 'power2.inOut', overwrite: true });
-  gsap.fromTo($$('text, .solid', svg), { opacity: 0 }, { opacity: 1, duration: .6, delay: .35, stagger: { amount: .3 }, overwrite: true });
+  const root = $('#pedagogy'), svg = $$('.ped-art svg[data-drawing]', root)[i];
+  pick($$('.ped-art svg[data-drawing]', root), i); pick($$('.ped-bar button', root), i); pick($$('article', root), i);
+  if (reduced || i === area) return;
+  morphTo(i, area < 0); area = i;
+  gsap.fromTo($$('text', svg), { opacity: 0 }, { opacity: 1, duration: .6, delay: .5, stagger: { amount: .3 }, overwrite: true });
 }
 function buildEducator() {
-  setTech(0); setCycle(0, true); setArea(0);
+  area = -1; setTech(0); setCycle(0, true); setArea(0);
   // Pins first and in page order, so everything after counts the space they add
   const cyc = steps('#cycle', 4, 2.6, setCycle);
   $$('.crit-tabs button').forEach((b, i) => { b.onclick = () => jump(cyc, i, 4, setCycle); });

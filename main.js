@@ -432,12 +432,13 @@ function buildCreator() {
   const draw = (svg, st) => gsap.fromTo([...svg.children], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, stagger: { amount: .7 }, ease: 'power2.inOut', scrollTrigger: st });
   const cards = $$('.track article');
   if (mobile.matches) {
-    cards.forEach(c => draw($('.draw', c), { trigger: '.track', start: 'top 80%' }));
+    cards.forEach(c => $('.draw', c) && draw($('.draw', c), { trigger: '.track', start: 'top 80%' }));
   } else {
     const track = $('.track');
     const distance = () => Math.max(0, track.scrollWidth + parseFloat(getComputedStyle($('#made')).paddingLeft) * 2 - innerWidth);
     const pan = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { trigger: '#made', start: 'top top', end: () => '+=' + Math.max(distance() * 1.6, innerHeight), pin: true, scrub: .8, invalidateOnRefresh: true } });
     cards.forEach(c => {
+      if (!$('.draw', c)) return;
       const onScreen = c.offsetLeft < innerWidth * .9;
       draw($('.draw', c), onScreen ? { trigger: '#made', start: 'top 55%' } : { trigger: c, containerAnimation: pan, start: 'left 88%' });
     });

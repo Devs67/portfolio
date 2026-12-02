@@ -198,7 +198,7 @@ function show(name) {
   current = name;
   if (name === 'home') { lenis?.stop(); return; }
   lenis?.start();
-  ctx = gsap.context(() => ({ educator: buildEducator, students: buildStudents, creator: buildCreator })[name](), views[name]);
+  ctx = gsap.context(() => ({ educator: buildEducator, students: () => common(views.students), creator: buildCreator })[name](), views[name]);
   ScrollTrigger.refresh();
   lenis?.resize();
 }
@@ -275,6 +275,9 @@ function common(root) {
   $$('.stretch', root).forEach(h => gsap.from(h, { '--w': 75, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 55%', scrub: .6 } }));
   // Statements light up word by word
   $$('.words', root).forEach(p => gsap.fromTo($$('span', p), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 82%', end: 'bottom 50%', scrub: .5 } }));
+  // Rows of facts and photos rise in one after another
+  $$('.case-facts, .case-process, .case-manual ol, .lesson-sheet ol, .thanks-media', root).forEach(el => gsap.from(el.children, { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 86%' } }));
+  $$('.case-wide img', root).forEach(img => gsap.from(img, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: OUT, scrollTrigger: { trigger: img, start: 'top 85%' } }));
   $$('.email', root).forEach(e => gsap.to(e, { '--w': 100, ease: 'none', scrollTrigger: { trigger: e, start: 'top 98%', end: 'top 55%', scrub: .6 } }));
   // Turn-over panel widens as it fills the screen
   $$('.flip', root).forEach(f => {
@@ -327,15 +330,6 @@ function setArea(i) {
   if (reduced || i === area) return;
   morphTo(i, area < 0); area = i;
   gsap.fromTo($$('text', svg), { opacity: 0 }, { opacity: 1, duration: .6, delay: .5, stagger: { amount: .3 }, overwrite: true });
-}
-function buildStudents() {
-  common(views.students);
-  if (reduced) return;
-  const reveal = (sel, vars, start = 'top 85%') => $$(sel).forEach(el => gsap.from(el.matches('img') ? el : el.children, { ...vars, ease: OUT, scrollTrigger: { trigger: el, start } }));
-  reveal('.case-facts', { y: 30, opacity: 0, duration: 1.1, stagger: .1 }, 'top 88%');
-  reveal('.case-process', { y: 40, opacity: 0, duration: 1.2, stagger: .12 });
-  reveal('.case-wide img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4 });
-  $$('.case-manual ol').forEach(ol => gsap.from(ol.children, { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: ol, start: 'top 85%' } }));
 }
 function buildEducator() {
   area = -1; setTech(0); setCycle(0, true); setArea(0);

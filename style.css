@@ -115,7 +115,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .case-facts dd { font-size: 17px; line-height: 1.45; color: var(--soft); margin-top: 10px; max-width: 300px; }
 .case-process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 90px; }
 .case-process figcaption, .case-manual li { font-size: 14px; color: var(--soft); }
-.case-process figure { display: grid; grid-template-rows: 1fr auto; }
+.case-process figure { display: grid; grid-template-rows: auto 1fr; }
 .case-process img { aspect-ratio: 1600 / 901; height: auto; }
 .case-process figcaption { margin-top: 10px; }
 .case-process.two { grid-template-columns: repeat(2, 1fr); margin-top: 14px; }
@@ -252,6 +252,26 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .parallel-row p:nth-of-type(1) { color: var(--soft); }
 
 /* Staying current */
+/* Real lessons, each a row of photos */
+.lessons { padding-block: 130px 150px; }
+.lesson-row { display: grid; grid-template-columns: 26% 1fr; column-gap: 4vw; margin-top: 80px; border-top: 1px solid var(--line); padding-top: 26px; }
+.lesson-row + .lesson-row { margin-top: 90px; }
+.lesson-head h4 { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
+.lesson-head .soft { margin-top: 16px; max-width: 340px; line-height: 1.45; }
+.lesson-row .case-process { margin-top: 0; }
+.lesson-sheet { grid-column: 2; display: grid; grid-template-columns: 1fr 2fr; column-gap: 4vw; margin-top: 56px; }
+.lesson-sheet h5 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+.lesson-sheet .soft { margin-top: 12px; line-height: 1.45; }
+.lesson-sheet ol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lesson-sheet a { display: block; border: 1px solid var(--line); background: #fff; transition: border-color .4s, translate .6s var(--out); }
+.lesson-sheet img { display: block; width: 100%; height: auto; }
+@media (hover: hover) { .lesson-sheet a:hover { border-color: var(--ink); translate: 0 -6px; } }
+/* Words from students */
+.thanks { padding-block: 120px 40px; }
+.thanks blockquote { margin: 40px 0 0; max-width: 1200px; }
+.thanks-cite { margin-top: 22px; }
+.thanks-media { display: grid; grid-template-columns: 713fr 1414fr; gap: 14px; margin-top: 70px; max-width: 1100px; }
+.thanks-media img { display: block; width: 100%; height: auto; }
 .current { padding-block: 110px 170px; }
 .current dl { margin-top: 110px; display: grid; gap: clamp(48px, 6vw, 84px); }
 .current dl > div { display: grid; grid-template-columns: 30% minmax(0, 760px); align-items: baseline; }
@@ -351,7 +371,8 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
   .nav { font-size: 14px; white-space: nowrap; } .nav { grid-template-columns: 1fr auto auto; gap: 16px; } .nav nav { display: block; background: none; } .nav nav::before, .nav nav a[aria-current] { display: none; } .nav nav a { padding: 6px 0; } .nav.away:not(:focus-within) nav { transform: translateY(-72px); }
   .tech { grid-template-columns: 1fr; padding-block: 84px 24px; gap: 20px; align-content: center; }
   .tech-media { order: -1; height: 34dvh; }
-  .case-facts, .case-process, .case-process.two { grid-template-columns: 1fr; } .case-manual { grid-template-columns: 1fr; row-gap: 24px; } .case-manual ol { grid-template-columns: 1fr 1fr; } .tech-media figure { left: 50%; translate: -50% -50%; }
+  .case-facts, .case-process, .case-process.two { grid-template-columns: 1fr; }
+  .lesson-row, .lesson-sheet, .thanks-media { grid-template-columns: 1fr; row-gap: 24px; } .lesson-sheet { grid-column: auto; } .case-manual { grid-template-columns: 1fr; row-gap: 24px; } .case-manual ol { grid-template-columns: 1fr 1fr; } .tech-media figure { left: 50%; translate: -50% -50%; }
   .tech-list { margin: 16px 0; } .tech-list button { font-size: min(9vw, 5dvh); }
   .tech-notes { font-size: 16px; }
   .cycle { grid-template-columns: 1fr; align-content: start; padding-top: 84px; height: auto; min-height: 100dvh; }

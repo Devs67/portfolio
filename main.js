@@ -384,18 +384,59 @@ function measureStudy() {
 // Hovering a work entry shows its pictures
 const shots = $$('.shots'), jobs = $$('.half-work li');
 let pointer = null;
+// The entry under a point (its parts move separately, so test each one)
+const rowAt = p => !p ? -1 : jobs.findIndex(li => {
+  if (+getComputedStyle(li.firstChild).opacity < .5) return false;
+  const r = [...li.children].map(el => el.getBoundingClientRect());
+  return p.y > Math.min(...r.map(b => b.top)) - 6 && p.y < Math.max(...r.map(b => b.bottom)) + 6
+    && p.x > Math.min(...r.map(b => b.left)) - 20 && p.x < Math.max(...r.map(b => b.right)) + 20;
+});
 function hoverWork() {
-  const i = !pointer ? -1 : jobs.findIndex(li => {
-    if (+getComputedStyle(li.firstChild).opacity < .5) return false;
-    const r = [...li.children].map(el => el.getBoundingClientRect());
-    return pointer.y > Math.min(...r.map(b => b.top)) - 6 && pointer.y < Math.max(...r.map(b => b.bottom)) + 6
-      && pointer.x > Math.min(...r.map(b => b.left)) - 20 && pointer.x < Math.max(...r.map(b => b.right)) + 20;
-  });
+  const i = rowAt(pointer);
   pick(shots, i);
   jobs.forEach((li, k) => li.classList.toggle('hover', k === i));
 }
 halves[1].el.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { pointer = { x: e.clientX, y: e.clientY }; hoverWork(); } });
 halves[1].el.addEventListener('pointerleave', () => { pointer = null; hoverWork(); });
+// Clicking an entry (or its "View photos") opens its pictures full size
+const viewer = $('.viewer'), vImg = $('img', viewer), vCap = $('figcaption', viewer), vCount = $('.viewer-count', viewer);
+let set = [], at = 0, opener = null;
+function showPhoto(k) {
+  at = (k + set.length) % set.length;
+  vImg.src = set[at].src; vImg.alt = set[at].alt;
+  vCount.textContent = set.length > 1 ? `${at + 1} / ${set.length}` : '';
+  if (!reduced) gsap.fromTo(vImg, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5, ease: OUT });
+}
+function openViewer(i) {
+  const s = shots[i]; if (!s) return;
+  set = $$('img', s); vCap.textContent = $('p', s)?.textContent || '';
+  $$('.viewer-step', viewer).forEach(b => { b.hidden = set.length < 2; });
+  opener = document.activeElement;
+  viewer.hidden = false; lenis?.stop(); showPhoto(0);
+  requestAnimationFrame(() => viewer.classList.add('on'));
+  $('.viewer-close', viewer).focus();
+}
+function closeViewer() {
+  viewer.classList.remove('on'); lenis?.start();
+  setTimeout(() => { viewer.hidden = true; }, 350);
+  opener?.focus?.({ preventScroll: true });
+}
+halves[1].el.addEventListener('click', e => {
+  const b = e.target.closest('.see');
+  const i = b ? jobs.indexOf(b.closest('li')) : rowAt({ x: e.clientX, y: e.clientY });
+  if (i >= 0) openViewer(i);
+});
+$('.viewer-close', viewer).onclick = closeViewer;
+$('.prev', viewer).onclick = () => showPhoto(at - 1);
+$('.next', viewer).onclick = () => showPhoto(at + 1);
+viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+addEventListener('keydown', e => {
+  if (viewer.hidden) return;
+  if (e.key === 'Escape') closeViewer();
+  else if (e.key === 'ArrowRight' && set.length > 1) showPhoto(at + 1);
+  else if (e.key === 'ArrowLeft' && set.length > 1) showPhoto(at - 1);
+  else if (e.key === 'Tab') { const f = $$('button:not([hidden])', viewer); const k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+});
 function buildStudy() {
   measureStudy();
   ScrollTrigger.addEventListener('refreshInit', measureStudy);

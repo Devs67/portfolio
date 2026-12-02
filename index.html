@@ -368,11 +368,11 @@
       <div class="half-in">
         <h3 class="display">Practice</h3>
         <ol>
-          <li><b>2022-23</b><h4>Robotics mentor</h4><p>Evobi Automations and Atal Tinkering Lab. My first time teaching.</p></li>
-          <li><b>2023</b><h4>Design engineer</h4><p>Simpliforge Creations. Structures for concrete 3D printing, March to July.</p></li>
-          <li><b>2023-25</b><h4>Education programme manager</h4><p>Creya Learning and Research. STEM in more than 10 schools across two states.</p></li>
-          <li><b>2025-26</b><h4>MYP Design and makerspace facilitator</h4><p>The Shriram Academy. MYP 1 Digital and Product Design, and the makerspace.</p></li>
-          <li><b>2026-now</b><h4>Secondary school design facilitator</h4><p>Sreenidhi International School. MYP Design, Personal Project and Mars House.</p></li>
+          <li><b>2022-23</b><h4>Robotics mentor <button type="button" class="see">View photos</button></h4><p>Evobi Automations and Atal Tinkering Lab. My first time teaching.</p></li>
+          <li><b>2023</b><h4>Design engineer <button type="button" class="see">View photos</button></h4><p>Simpliforge Creations. Structures for concrete 3D printing, March to July.</p></li>
+          <li><b>2023-25</b><h4>Education programme manager <button type="button" class="see">View photos</button></h4><p>Creya Learning and Research. STEM in more than 10 schools across two states.</p></li>
+          <li><b>2025-26</b><h4>MYP Design and makerspace facilitator <button type="button" class="see">View photos</button></h4><p>The Shriram Academy. MYP 1 Digital and Product Design, and the makerspace.</p></li>
+          <li><b>2026-now</b><h4>Secondary school design facilitator <button type="button" class="see">View photos</button></h4><p>Sreenidhi International School. MYP Design, Personal Project and Mars House.</p></li>
         </ol>
         <!-- Robotics mentor: sample pictures, replace these three -->
         <div class="shots"><figure><img src="img/rover.jpg" alt=""></figure><figure><img src="img/car.jpg" alt=""></figure><figure><img src="img/board.jpg" alt=""></figure><p>Sample pictures</p></div>
@@ -409,6 +409,13 @@
 
 <div class="curtain" aria-hidden="true"></div>
 
+<div class="viewer" hidden role="dialog" aria-modal="true" aria-label="Photos">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <p class="viewer-count"></p>
+  <button type="button" class="viewer-close">Close</button>
+  <button type="button" class="viewer-step prev" aria-label="Previous photo"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+  <button type="button" class="viewer-step next" aria-label="Next photo"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>

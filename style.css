@@ -113,11 +113,11 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .tech-notes { display: grid; max-width: 520px; }
 .tech-notes p { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .25s, transform .6s var(--out); }
 .tech-notes p.on { opacity: 1; transform: none; transition: opacity .6s .15s, transform .8s .1s var(--out); }
-.tech-media { position: relative; height: min(74dvh, 740px); margin-right: calc(var(--margin) * -1); }
-.tech-media figure { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0s 1s; z-index: 1; }
-.tech-media figure.on { clip-path: inset(0); z-index: 2; transition: clip-path 1s var(--out); }
-.tech-media figure img, .tech-media figure svg { transform: scale(1.2); transition: transform 1.4s var(--out), filter 1s var(--out); }
-.tech-media figure.on img, .tech-media figure.on svg { transform: none; }
+.tech-media { position: relative; height: min(74dvh, 740px); container-type: size; }
+/* Each photo keeps its own shape, as large as fits the area: no cropping, no zoom */
+.tech-media figure { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); height: auto;
+  clip-path: inset(100% 0 0 0); opacity: 0; transition: opacity .45s, clip-path 0s 1s; z-index: 1; }
+.tech-media figure.on { clip-path: inset(0); opacity: 1; z-index: 2; transition: clip-path 1s var(--out); }
 .plate { background: var(--raised); display: grid; place-items: center; }
 .plate img { mix-blend-mode: multiply; }
 .draw { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
@@ -274,6 +274,9 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
 .shots figure:first-child { grid-column: 1 / -1; }
 .shots img { transform: scale(1.16); transition: transform 0s .3s; }
 .shots p { grid-column: 1 / -1; font-size: 14px; color: var(--soft); }
+/* Two real photos, stacked and shown whole */
+.shots.pair { grid-template: auto / 1fr; align-content: start; width: min(30vw, (92dvh - 154px) * .78); }
+.shots.pair figure { aspect-ratio: var(--ar); }
 .shots.on { opacity: 1; }
 .shots.on figure { clip-path: inset(0); transition: clip-path .9s var(--out); }
 .shots.on img { transform: none; transition: transform 1.3s var(--out); }
@@ -316,7 +319,7 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
   .home-contact { color: var(--blue); }
   .nav { font-size: 14px; white-space: nowrap; } .nav { grid-template-columns: 1fr auto auto; gap: 16px; } .nav nav { display: block; background: none; } .nav nav::before, .nav nav a[aria-current] { display: none; } .nav nav a { padding: 6px 0; } .nav.away:not(:focus-within) nav { transform: translateY(-72px); }
   .tech { grid-template-columns: 1fr; padding-block: 84px 24px; gap: 20px; align-content: center; }
-  .tech-media { order: -1; height: 34dvh; margin-inline: calc(var(--margin) * -1); }
+  .tech-media { order: -1; height: 34dvh; } .tech-media figure { left: 50%; translate: -50% -50%; }
   .tech-list { margin: 16px 0; } .tech-list button { font-size: min(9vw, 5dvh); }
   .tech-notes { font-size: 16px; }
   .cycle { grid-template-columns: 1fr; align-content: start; padding-top: 84px; height: auto; min-height: 100dvh; }

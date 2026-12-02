@@ -229,6 +229,35 @@
 <main class="view" id="students" hidden>
   <section class="opening-s">
     <h2 class="display rise"><span class="ln"><span>Student work</span></span></h2>
+    <p class="lead-text soft fade">Things my students designed, built and tested. Faces are covered.</p>
+  </section>
+
+  <section class="case" id="counting">
+    <p class="case-kicker">01 / Game design</p>
+    <h3 class="display stretch">Counting game</h3>
+    <p class="statement words">Look. Count. Press. A student designed and built a counting game for younger children, then made a picture manual so they can play it on their own.</p>
+    <dl class="case-facts">
+      <div><dt>2 levels</dt><dd>See and count, then see and remember</dd></div>
+      <div><dt>+10</dt><dd>For each right answer, and a flame after three in a row</dd></div>
+      <div><dt>Arduino</dt><dd>Mega board, 16x2 screen and a number keypad</dd></div>
+    </dl>
+    <div class="case-process">
+      <figure><img src="img/sw-template.jpg" width="1600" height="901" loading="lazy" alt="The student marking out the case on white foam board"><figcaption>Marking out the case on foam board</figcaption></figure>
+      <figure><img src="img/sw-cutting.jpg" width="1600" height="901" loading="lazy" alt="The student cutting a foam board part"><figcaption>Cutting the parts</figcaption></figure>
+      <figure><img src="img/sw-lcd.jpg" width="1600" height="901" loading="lazy" alt="An Arduino Mega and a 16x2 screen next to a laptop running a screen test sketch"><figcaption>Testing the screen with a short sketch</figcaption></figure>
+    </div>
+    <div class="case-manual">
+      <div class="case-manual-text">
+        <h4 class="heading">The picture manual</h4>
+        <p class="soft">Four pages for players who are still learning to read: big pictures, few words and every key drawn as it looks. Open a page to see it full size.</p>
+      </div>
+      <ol>
+        <li><a href="img/manual-1.png" target="_blank" rel="noopener"><img src="img/manual-1.png" width="794" height="1123" loading="lazy" alt="Manual page 1: Start here"></a></li>
+        <li><a href="img/manual-2.png" target="_blank" rel="noopener"><img src="img/manual-2.png" width="794" height="1123" loading="lazy" alt="Manual page 2: See and count"></a></li>
+        <li><a href="img/manual-3.png" target="_blank" rel="noopener"><img src="img/manual-3.png" width="794" height="1123" loading="lazy" alt="Manual page 3: See and remember"></a></li>
+        <li><a href="img/manual-4.png" target="_blank" rel="noopener"><img src="img/manual-4.png" width="794" height="1123" loading="lazy" alt="Manual page 4: Points and practice"></a></li>
+      </ol>
+    </div>
   </section>
 
   <a class="flip flip-b" href="#creator" data-go="creator">
@@ -288,7 +317,7 @@
         <!-- MYP Design and makerspace facilitator: sample pictures, replace these three -->
         <div class="shots pair"><figure style="--ar: 1600 / 901"><img src="img/storyboard.jpg" alt=""></figure><figure style="--ar: 1800 / 1270"><img src="img/class.jpg" alt=""></figure><p>MYP Design lessons at The Shriram Academy: storyboarding and organic shapes</p></div>
         <!-- Secondary school design facilitator -->
-        <div class="shots"><figure><img src="img/ignite-backdrop.jpg" alt=""></figure><figure><img src="img/ignite-hackathon.jpg" alt=""></figure><figure><img src="img/ignite-makeathon.jpg" alt=""></figure><p>IGNITE 2026-27: stage backdrop and standees</p></div>
+        <div class="shots fit"><figure style="--ar: 1600 / 901"><img src="img/ignite-team.jpg" alt=""></figure><figure style="--ar: 900 / 1600"><img src="img/ignite-build.jpg" alt=""></figure><figure style="--ar: 900 / 1600"><img src="img/ignite-standees.jpg" alt=""></figure><p>IGNITE 2026-27: a team presents its chain-reaction build, and the event standees</p></div>
       </div>
     </div>
   </section>
@@ -296,8 +325,16 @@
   <section class="now">
     <h3 class="heading">Learning now</h3>
     <p class="statement words">I am building a pen plotter that writes on A4, driven by an Arduino. Every printed part is my own design, modelled in Fusion.</p>
-    <p class="soft lead-text">The electronics work on the bench. Next come the printed parts, the frame, and a browser tool that turns text and images into drawings. The lesson so far: measure before guessing.</p>
-    <p class="soft lead-text">I speak Telugu, Hindi, English and Marathi.</p>
+    <div class="now-row">
+      <div>
+        <p class="soft lead-text">The electronics work on the bench. Next come the printed parts, the frame, and a browser tool that turns text and images into drawings. The lesson so far: measure before guessing.</p>
+        <p class="soft lead-text">I speak Telugu, Hindi, English and Marathi.</p>
+      </div>
+      <figure class="now-clip fade">
+        <video src="video/oled.mp4" width="720" height="1280" muted loop playsinline autoplay preload="metadata" aria-label="Two stick figures dancing on a small OLED screen"></video>
+        <figcaption>Two figures dancing on a small OLED screen: an animation I coded</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="contact" id="contact">

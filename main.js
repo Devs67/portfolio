@@ -198,7 +198,7 @@ function show(name) {
   current = name;
   if (name === 'home') { lenis?.stop(); return; }
   lenis?.start();
-  ctx = gsap.context(() => ({ educator: buildEducator, students: () => common(views.students), creator: buildCreator })[name](), views[name]);
+  ctx = gsap.context(() => ({ educator: buildEducator, students: buildStudents, creator: buildCreator })[name](), views[name]);
   ScrollTrigger.refresh();
   lenis?.resize();
 }
@@ -327,6 +327,13 @@ function setArea(i) {
   if (reduced || i === area) return;
   morphTo(i, area < 0); area = i;
   gsap.fromTo($$('text', svg), { opacity: 0 }, { opacity: 1, duration: .6, delay: .5, stagger: { amount: .3 }, overwrite: true });
+}
+function buildStudents() {
+  common(views.students);
+  if (reduced) return;
+  gsap.from('.case-facts > div', { y: 30, opacity: 0, duration: 1.1, stagger: .1, ease: OUT, scrollTrigger: { trigger: '.case-facts', start: 'top 88%' } });
+  gsap.from('.case-process img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, stagger: .12, ease: OUT, scrollTrigger: { trigger: '.case-process', start: 'top 85%' } });
+  gsap.from('.case-manual li', { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: '.case-manual', start: 'top 85%' } });
 }
 function buildEducator() {
   area = -1; setTech(0); setCycle(0, true); setArea(0);

@@ -186,11 +186,20 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .crit-tabs button.on { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 /* Now */
-.stair { padding-block: 130px 170px; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5vw; margin-top: 70px; }
-.steps article:nth-child(2) { margin-top: 90px; } .steps article:nth-child(3) { margin-top: 180px; }
-.steps h4 { font-size: clamp(38px, 3.9vw, 56px); letter-spacing: -.032em; line-height: 1.1; color: var(--ink); margin-bottom: 18px; }
-.steps p { color: var(--soft); max-width: 340px; }
+/* Now, at Sreenidhi: one full-width row per role */
+.stair { padding-block: 130px 150px; }
+.steps { margin-top: 56px; counter-reset: step; border-bottom: 1px solid var(--line); }
+.steps article { --rule: 100%; position: relative; isolation: isolate; display: grid; grid-template-columns: 8% 1fr minmax(0, 440px); column-gap: 4vw; align-items: baseline; padding-block: 34px 40px; counter-increment: step;
+  background: linear-gradient(var(--line), var(--line)) 0 0 / var(--rule) 1px no-repeat; }
+.steps article::before { content: "0" counter(step); font-size: 15px; font-weight: 500; color: var(--soft); transition: color .5s; }
+.steps article::after { content: ""; position: absolute; inset: 0 calc(var(--margin) * -1); z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .75s var(--out); }
+.steps h4 { --w: 100; font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -.035em; line-height: 1; color: var(--ink); transition: color .5s, font-stretch .75s var(--out), translate .75s var(--out); }
+.steps p { color: var(--soft); max-width: 440px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; transition: color .5s; }
+@media (hover: hover) {
+  .steps article:hover::after { transform: scaleY(1); transform-origin: 50% 0; }
+  .steps article:hover h4 { --w: 112; color: var(--ground); translate: 12px 0; }
+  .steps article:hover p, .steps article:hover::before { color: var(--ground); }
+}
 
 /* Before Sreenidhi */
 .before { padding-block: 0 170px; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; }
@@ -320,8 +329,7 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
   .opening-a { grid-template: auto / 1fr; } .opening-a .display { white-space: normal; } .opening-a figure { height: 44dvh; } .facts { grid-template-columns: 1fr 1fr; }
   .before { grid-template-columns: 1fr; gap: 64px; padding-bottom: 100px; } .before li { grid-template-columns: 92px 1fr; }
   .parallel-head { display: none; } .parallel-row { grid-template-columns: 1fr; row-gap: 10px; } .beyond { grid-template-columns: 1fr; gap: 32px; } .ignite { grid-template-columns: 1fr 1fr; } .reach .ignite figure:first-child { grid-column: 1 / -1; aspect-ratio: 1275 / 919; contain: none; }
-  .steps { grid-template-columns: 1fr; gap: 48px; } .steps article { margin-top: 0 !important; }
-  .steps article:nth-child(2) { margin-left: 8vw; } .steps article:nth-child(3) { margin-left: 16vw; }
+  .steps article { grid-template-columns: 1fr; row-gap: 14px; padding-block: 26px 30px; }
   .stair { padding-block: 110px; } .current { padding-block: 60px 110px; }
   .reach .statement { padding-block: 70px 60px; }
   .current dl { margin-top: 60px; } .current dl > div { grid-template-columns: 1fr; gap: 12px; }

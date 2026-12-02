@@ -339,9 +339,11 @@ function buildEducator() {
   $$('.ped-text article').forEach((a, i) => ScrollTrigger.create({ trigger: a, start: 'top 55%', end: 'bottom 55%', onToggle: s => s.isActive && setArea(i), onLeaveBack: () => i || a.classList.contains('on') || setArea(0) }));
   $$('.ped-bar button').forEach((b, i) => { b.onclick = () => { const a = $$('.ped-text article')[i]; if (lenis) lenis.scrollTo(a, { duration: 1 }); else a.scrollIntoView(); }; });
   if (reduced) return;
-  $$('.steps article').forEach((a, i) => {
-    gsap.from(a, { y: 90, opacity: 0, duration: 1.2, delay: mobile.matches ? 0 : i * .12, ease: OUT, scrollTrigger: { trigger: mobile.matches ? a : '.steps', start: 'top 82%' } });
-    gsap.from($('h4', a), { '--w': 75, duration: 1.6, delay: mobile.matches ? 0 : i * .12, ease: OUT, scrollTrigger: { trigger: mobile.matches ? a : '.steps', start: 'top 82%' } });
+  $$('.steps article').forEach(a => {
+    gsap.timeline({ scrollTrigger: { trigger: a, start: 'top 86%' }, defaults: { ease: OUT } })
+      .from(a, { '--rule': '0%', duration: 1.4, ease: 'power3.inOut', clearProps: 'all' })
+      .from($('h4', a), { y: 50, opacity: 0, '--w': 75, duration: 1.5, clearProps: 'all' }, .25)
+      .from($('p', a), { y: 24, opacity: 0, duration: 1.1, clearProps: 'all' }, .4);
   });
   $$('.before li').forEach(li => gsap.from(li, { y: 24, opacity: 0, duration: 1, ease: OUT, scrollTrigger: { trigger: li, start: 'top 90%' } }));
   gsap.from('.ignite figure', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, stagger: .1, ease: OUT, scrollTrigger: { trigger: '.ignite', start: 'top 82%' } });

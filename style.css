@@ -259,6 +259,10 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .lesson-head h4 { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
 .lesson-head .soft { margin-top: 16px; max-width: 340px; line-height: 1.45; }
 .lesson-row .case-process { margin-top: 0; }
+.lesson-row > .lesson-more { grid-column: 2; margin-top: 14px; }
+.lesson-row > .lesson-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 4vw; margin-top: 56px; }
+.lesson-voices .soft { grid-column: 1 / -1; }
+.lesson-voices blockquote { margin: 0; font-size: clamp(22px, 2vw, 29px); line-height: 1.25; letter-spacing: -.018em; color: var(--ink); text-wrap: balance; }
 .sheet-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
 .sheet-pages a { display: block; border: 1px solid var(--line); background: #fff; transition: border-color .4s, translate .6s var(--out); }
 .sheet-pages img { display: block; width: 100%; height: auto; }
@@ -296,6 +300,8 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
 .track { display: flex; gap: 60px; margin-top: clamp(36px, 6dvh, 64px); width: max-content; will-change: transform; }
 .track article { width: min(600px, 82vw, 78dvh); }
 .track .plate { aspect-ratio: 3 / 2; overflow: hidden; }
+.track .plate img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+.track small a { color: var(--ink); text-underline-offset: .22em; }
 /* A portrait video cropped to the screen in it */
 .track .plate:has(video) { position: relative; }
 .track .plate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 79%; }
@@ -389,7 +395,7 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
   .tech { grid-template-columns: 1fr; padding-block: 84px 24px; gap: 20px; align-content: center; }
   .tech-media { order: -1; height: 34dvh; }
   .case-facts, .case-process, .case-process.two { grid-template-columns: 1fr; }
-  .lesson-row, .thanks-media { grid-template-columns: 1fr; row-gap: 24px; } .case-manual { grid-template-columns: 1fr; row-gap: 24px; } .case-manual ol { grid-template-columns: 1fr 1fr; } .tech-media figure { left: 50%; translate: -50% -50%; }
+  .lesson-row, .thanks-media, .lesson-row > .lesson-voices { grid-template-columns: 1fr; row-gap: 24px; } .lesson-row > .lesson-more { grid-column: auto; margin-top: 0; } .case-manual { grid-template-columns: 1fr; row-gap: 24px; } .case-manual ol { grid-template-columns: 1fr 1fr; } .tech-media figure { left: 50%; translate: -50% -50%; }
   .tech-list { margin: 16px 0; } .tech-list button { font-size: min(9vw, 5dvh); }
   .tech-notes { font-size: 16px; }
   .cycle { grid-template-columns: 1fr; align-content: start; padding-top: 84px; height: auto; min-height: 100dvh; }

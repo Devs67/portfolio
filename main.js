@@ -331,9 +331,11 @@ function setArea(i) {
 function buildStudents() {
   common(views.students);
   if (reduced) return;
-  gsap.from('.case-facts > div', { y: 30, opacity: 0, duration: 1.1, stagger: .1, ease: OUT, scrollTrigger: { trigger: '.case-facts', start: 'top 88%' } });
-  gsap.from('.case-process img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, stagger: .12, ease: OUT, scrollTrigger: { trigger: '.case-process', start: 'top 85%' } });
-  gsap.from('.case-manual li', { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: '.case-manual', start: 'top 85%' } });
+  const reveal = (sel, vars, start = 'top 85%') => $$(sel).forEach(el => gsap.from(el.matches('img') ? el : el.children, { ...vars, ease: OUT, scrollTrigger: { trigger: el, start } }));
+  reveal('.case-facts', { y: 30, opacity: 0, duration: 1.1, stagger: .1 }, 'top 88%');
+  reveal('.case-process', { y: 40, opacity: 0, duration: 1.2, stagger: .12 });
+  reveal('.case-wide img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4 });
+  $$('.case-manual ol').forEach(ol => gsap.from(ol.children, { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: ol, start: 'top 85%' } }));
 }
 function buildEducator() {
   area = -1; setTech(0); setCycle(0, true); setArea(0);

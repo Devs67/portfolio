@@ -259,13 +259,10 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .lesson-head h4 { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
 .lesson-head .soft { margin-top: 16px; max-width: 340px; line-height: 1.45; }
 .lesson-row .case-process { margin-top: 0; }
-.lesson-sheet { grid-column: 2; display: grid; grid-template-columns: 1fr 2fr; column-gap: 4vw; margin-top: 56px; }
-.lesson-sheet h5 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
-.lesson-sheet .soft { margin-top: 12px; line-height: 1.45; }
-.lesson-sheet ol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.lesson-sheet a { display: block; border: 1px solid var(--line); background: #fff; transition: border-color .4s, translate .6s var(--out); }
-.lesson-sheet img { display: block; width: 100%; height: auto; }
-@media (hover: hover) { .lesson-sheet a:hover { border-color: var(--ink); translate: 0 -6px; } }
+.sheet-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+.sheet-pages a { display: block; border: 1px solid var(--line); background: #fff; transition: border-color .4s, translate .6s var(--out); }
+.sheet-pages img { display: block; width: 100%; height: auto; }
+@media (hover: hover) { .sheet-pages a:hover { border-color: var(--ink); translate: 0 -6px; } }
 /* Words from students */
 .thanks { padding-block: 120px 40px; }
 .thanks blockquote { margin: 40px 0 0; max-width: 1200px; }
@@ -372,7 +369,7 @@ dd .text-link { font-size: .72em; font-weight: 500; letter-spacing: 0; }
   .tech { grid-template-columns: 1fr; padding-block: 84px 24px; gap: 20px; align-content: center; }
   .tech-media { order: -1; height: 34dvh; }
   .case-facts, .case-process, .case-process.two { grid-template-columns: 1fr; }
-  .lesson-row, .lesson-sheet, .thanks-media { grid-template-columns: 1fr; row-gap: 24px; } .lesson-sheet { grid-column: auto; } .case-manual { grid-template-columns: 1fr; row-gap: 24px; } .case-manual ol { grid-template-columns: 1fr 1fr; } .tech-media figure { left: 50%; translate: -50% -50%; }
+  .lesson-row, .thanks-media { grid-template-columns: 1fr; row-gap: 24px; } .case-manual { grid-template-columns: 1fr; row-gap: 24px; } .case-manual ol { grid-template-columns: 1fr 1fr; } .tech-media figure { left: 50%; translate: -50% -50%; }
   .tech-list { margin: 16px 0; } .tech-list button { font-size: min(9vw, 5dvh); }
   .tech-notes { font-size: 16px; }
   .cycle { grid-template-columns: 1fr; align-content: start; padding-top: 84px; height: auto; min-height: 100dvh; }

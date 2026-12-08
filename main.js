@@ -276,7 +276,7 @@ function common(root) {
   // Statements light up word by word
   $$('.words', root).forEach(p => gsap.fromTo($$('span', p), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 82%', end: 'bottom 50%', scrub: .5 } }));
   // Rows of facts and photos rise in one after another
-  $$('.case-facts, .case-process, .case-manual ol, .sheet-pages, .thanks-media', root).forEach(el => gsap.from(el.children, { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 86%' } }));
+  $$('.case-facts, .case-process, .case-manual ol, .sheet-pages, .thanks-media, .mk-grid', root).forEach(el => gsap.from(el.children, { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: OUT, clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 86%' } }));
   $$('.case-wide img', root).forEach(img => gsap.from(img, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: OUT, scrollTrigger: { trigger: img, start: 'top 85%' } }));
   $$('.email', root).forEach(e => gsap.to(e, { '--w': 100, ease: 'none', scrollTrigger: { trigger: e, start: 'top 98%', end: 'top 55%', scrub: .6 } }));
   // Turn-over panel widens as it fills the screen
@@ -408,8 +408,10 @@ function showPhoto(k) {
   if (!reduced) gsap.fromTo(vImg, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5, ease: OUT });
 }
 function openViewer(i) {
-  const s = shots[i]; if (!s) return;
-  set = $$('img', s); vCap.textContent = $('p', s)?.textContent || '';
+  const s = shots[i]; if (s) openSet($$('img', s), $('p', s)?.textContent || '');
+}
+function openSet(imgs, caption) {
+  set = imgs; vCap.textContent = caption;
   $$('.viewer-step', viewer).forEach(b => { b.hidden = set.length < 2; });
   opener = document.activeElement;
   viewer.hidden = false; lenis?.stop(); showPhoto(0);
@@ -427,6 +429,12 @@ halves[1].el.addEventListener('click', e => {
   if (i >= 0) openViewer(i);
 });
 $('.viewer-close', viewer).onclick = closeViewer;
+// Makerspace cards open their photos in the same viewer
+$$('.mk-card').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const alt = $('img', a).alt;
+  openSet(a.dataset.photos.split(' ').map(src => ({ src, alt })), $('h4', a).textContent + '. ' + $('p', a).textContent);
+}));
 $('.prev', viewer).onclick = () => showPhoto(at - 1);
 $('.next', viewer).onclick = () => showPhoto(at + 1);
 viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
